@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ranked, filterable search across transport routes, stops, and shipments.">
+  <title>ECO Transport Search Index</title>
+  <style>
+    :root{font-family:system-ui,sans-serif;color:#e8eef7;background:#0b1524}
+    body{max-width:780px;margin:0 auto;padding:48px 22px;line-height:1.65}
+    main{padding:30px;border:1px solid #263851;border-radius:16px;background:#111f32}
+    h1{line-height:1.2;color:#65d5c1}a{color:#8edfcf}
+    code{background:#1b2b41;padding:2px 6px;border-radius:4px}
+    .pill{display:inline-block;border:1px solid #39536d;border-radius:20px;padding:3px 10px;color:#b9c9dc}
+  </style>
+</head>
+<body>
+<main>
+  <span class="pill">Python · SQLite · offline-first</span>
+  <h1>Transport Search Index</h1>
+  <p>Search routes, transit stops, and freight shipments in a local SQLite catalog. Queries support
+  weighted ranking and exact filters for entity kind, origin, destination, status, and mode.</p>
+  <h2>Quick start</h2>
+  <pre><code>python -m pip install -e ".[dev]"
+python -m eco_transport_search_index --db transport.sqlite coastal</code></pre>
+  <p>Ranking is deterministic: names and tags carry more weight than descriptive text, with stable
+  identifier tie-breaking. Re-indexing an identifier updates its record.</p>
+  <p><a href="architecture.md">Architecture</a> ·
+     <a href="https://github.com/simoouahbiGHALINOA/eco-transport-search-index">Source repository</a></p>
+</main>
+</body>
+</html>

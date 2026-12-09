@@ -1,35 +1,31 @@
 # eco-transport-search-index
 
-A local inverted-index search engine with ranking, indexing, and exact-match verification.
+SQLite-backed searchable catalog for transport routes, stops, and shipments. Supports weighted,
+deterministic text ranking plus exact filters by entity type, origin, destination, status, and mode.
 
-## Domain
+## Install and run
 
-This repository implements passenger transport behavior around vehicles and trip records.
-
-## Run
+Requires Python 3.11 or newer.
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python -m pip install -e '.[dev]'
-.venv\Scripts\python -m eco_transport_search_index
+.venv\Scripts\python -m pip install -e ".[dev]"
+.venv\Scripts\python -m eco_transport_search_index --db transport.sqlite coastal
 ```
 
-## Architecture
+The CLI seeds a few sample records in a new database. Library users can construct `Route`, `Stop`,
+or `Shipment` records, call `TransportSearchIndex.index(record)`, and retrieve ranked `SearchResult`
+objects with `search(query, kind=..., origin=..., destination=..., status=..., mode=..., limit=...)`.
+Indexing the same identifier updates that record. An empty query returns records in deterministic
+identifier order after applying filters.
 
-- SQLite persistence
-- Explicit domain validation
-- Deterministic integrity or ranking logic
-- CLI entry point
-- Unit tests
-- GitHub Actions CI
-
-## Tests
+## Development
 
 ```powershell
-.venv\Scripts\python -m unittest discover -s tests -v
+python -m unittest discover -s tests -v
 ruff check .
+python -m compileall -q src tests
+python -m pip wheel --no-deps . -w dist
 ```
 
-## Scope
-
-The local service is complete for offline use. External integrations, distributed coordination, and production hosting are deliberately out of scope.
+See [architecture](docs/architecture.md) for the data model and ranking details.
